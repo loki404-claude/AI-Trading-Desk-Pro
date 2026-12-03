@@ -1,0 +1,3 @@
+# Optional: only needed when MARKET_DATA_PROVIDER=mt5 (Windows + 64-bit Python 3.9-3.12 + MetaTrader 5 terminal).
+# run.bat installs this automatically when the .env asks for mt5.
+MetaTrader5>=5.0.45

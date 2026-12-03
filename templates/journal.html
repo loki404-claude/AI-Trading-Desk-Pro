@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block showtf %}0{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tools.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="stack">
+<div id="stats"></div>
+<div class="grid g2"><div class="panel"><h3>Performance curve (R)</h3><div id="curve"></div></div>
+<div class="grid g2"><div class="panel"><h3>By month</h3><div id="by-month"></div></div><div class="panel"><h3>By setup</h3><div id="by-setup"></div></div></div></div>
+<div class="panel"><h3>New entry <span class="note">user-entered data, not live market data</span></h3>
+<form id="jform"><div class="form">
+ <label>Asset<select id="asset" name="asset"></select></label><label>Direction<select name="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
+ <label>Entry<input name="entry" type="number" step="any" required></label><label>Exit<input name="exit_price" type="number" step="any"></label>
+ <label>Stop loss<input name="stop_loss" type="number" step="any"></label><label>Take profit<input name="take_profit" type="number" step="any"></label>
+ <label>Date<input id="trade_date" name="trade_date" type="date" required></label><label>Timeframe<select id="timeframe" name="timeframe"></select></label>
+ <label>Setup name<input name="setup" maxlength="80"></label><label>Risk %<input name="risk_pct" type="number" step="any"></label>
+ <label>Result<select name="result"><option value="open">Open</option><option value="win">Win</option><option value="loss">Loss</option><option value="breakeven">Breakeven</option></select></label>
+ <label>Screenshot (PNG/JPG/WEBP, 3 MB)<input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp"></label>
+ <label class="full">Notes<textarea name="notes" rows="2" maxlength="2000"></textarea></label></div>
+<div id="jerr"></div><button class="primary" type="submit" style="margin-top:8px">Save trade</button></form></div>
+<div class="panel"><h3>Trade history</h3><div class="form" style="margin-bottom:8px"><select id="f-asset"></select>
+ <select id="f-result"><option value="">All results</option><option>win</option><option>loss</option><option>breakeven</option><option>open</option></select><input id="f-month" type="month"></div>
+<div style="overflow:auto"><table id="trades"></table></div></div>
+</div>{% endblock %}

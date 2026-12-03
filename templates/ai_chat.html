@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block libs %}<script src="{{ url_for('static', filename='vendor/marked.min.js') }}"></script><script src="{{ url_for('static', filename='vendor/purify.min.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/ai.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="panel chat">
+  <div class="form" style="align-items:end;margin-bottom:8px"><label>Model<select id="model"></select></label><div id="ctx"></div><button id="clear">Clear chat</button></div>
+  <div id="ai-warn"></div>
+  <div class="pills" style="margin-bottom:8px">
+    <button data-q="Analyze {s}">Analyze selected</button><button data-q="Summarize the selected asset's indicators">Indicators</button>
+    <button data-q="Explain RSI">RSI</button><button data-q="Explain support and resistance">Support/Resistance</button><button data-q="Explain risk/reward">Risk/reward</button>
+    <button data-q="Explain ATR">ATR</button><button data-q="Explain the difference between a limit order and a market order">Limit vs market</button>
+    <button data-q="Explain the relationship between DXY and gold">DXY &amp; Gold</button><button data-q="Explain support and resistance in simple Hindi">Hindi explain</button>
+  </div>
+  <div class="chatlog" id="log"></div>
+  <div style="display:flex;gap:8px;margin-top:8px"><textarea id="msg" rows="2" style="flex:1" placeholder="Ask in English or Hindi... (Enter to send)"></textarea><button class="primary" id="send">Send</button></div>
+</div>{% endblock %}

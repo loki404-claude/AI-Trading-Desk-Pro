@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block libs %}<script src="{{ url_for('static', filename='vendor/lightweight-charts.standalone.production.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chart.js') }}"></script><script src="{{ url_for('static', filename='js/desk.js') }}"></script>{% endblock %}
+{% block content %}{% set full = true %}{% include "_chart.html" %}
+<p class="note">Dashed red/green lines = estimated resistance/support zones (label shows touches). Gold dotted = key daily levels. Estimates only, not guarantees.</p>{% endblock %}

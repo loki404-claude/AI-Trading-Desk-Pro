@@ -1,0 +1,56 @@
+/* CINEMA THEME - loads after style.css and overrides it. Deep indigo night, neon floor, glass panels with real depth. */
+:root{--bg:#060713;--bg2:rgba(14,16,38,.62);--panel:rgba(16,18,42,.55);--border:rgba(150,160,255,.17);--text:#e8eaff;--muted:#8e94bd;--up:#3df5b0;--down:#ff4d7d;--accent:#ffcf6b;--blue:#8c9bff;--warn:#ffb454;
+--mono:"JetBrains Mono",Consolas,"SF Mono",monospace;--display:"Unbounded","Segoe UI",system-ui,sans-serif}
+[data-theme=graphite]{--border:rgba(255,255,255,.11);--panel:rgba(26,28,38,.7)}[data-theme=graphite] #fx{opacity:.3}
+html{background:#060713}body{background:transparent;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:13.5px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.side,.main{position:relative;z-index:1}
+h3{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#c9cdf5}th,label{text-transform:none;letter-spacing:0}th{font-size:12px}label{font-size:12px}
+option{background:#10122a;color:var(--text)}
+/* floating dock */
+.side{margin:12px 0 12px 12px;height:calc(100vh - 24px);top:12px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(180deg,rgba(26,28,62,.7),rgba(10,12,30,.6));backdrop-filter:blur(16px);box-shadow:0 30px 60px -25px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.brand{border:0;padding:22px 18px 12px;font-family:var(--display);font-size:15px;line-height:1.25;letter-spacing:0;font-weight:700}
+.brand b{background:linear-gradient(95deg,#a99bff,#35e1ff 55%,#3df5b0);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.brand small{font:600 10px var(--mono);color:var(--accent);border:1px solid rgba(255,207,107,.4);border-radius:20px;padding:1px 8px;display:inline-block;margin-top:6px}
+.side nav a{margin:2px 10px;padding:10px 12px;border-radius:12px;border-left:0;transition:transform .2s,background .2s,color .2s}
+.side nav a:hover{transform:translateX(4px);background:rgba(140,155,255,.1)}
+.side nav a.on{color:#fff;background:linear-gradient(90deg,rgba(124,92,255,.38),rgba(53,225,255,.08));box-shadow:inset 2px 0 0 var(--accent),0 8px 24px -10px rgba(124,92,255,.8)}
+.side .foot{border:0}
+/* floating glass top bar */
+.top{margin:12px 14px 0;top:12px;border:1px solid var(--border);border-radius:18px;background:rgba(12,14,36,.55);backdrop-filter:blur(16px);box-shadow:0 20px 40px -24px #000}
+.top .px{font-family:var(--mono);font-weight:600;text-shadow:0 0 18px rgba(124,140,255,.55);transition:text-shadow .3s}
+.px.f-up{animation:fu .8s}.px.f-dn{animation:fd .8s}
+@keyframes fu{0%{color:var(--up);text-shadow:0 0 26px var(--up)}}@keyframes fd{0%{color:var(--down);text-shadow:0 0 26px var(--down)}}
+/* glass panels with depth + cursor glare */
+.panel{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(155deg,rgba(30,32,70,.62),rgba(11,13,32,.5));border:1px solid var(--border);box-shadow:0 24px 50px -26px #000,inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 40px rgba(110,100,255,.05);backdrop-filter:blur(14px) saturate(140%)}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(150,135,255,.16),transparent 62%);opacity:0;transition:opacity .35s}.panel:hover::after{opacity:1}
+.cards .panel,.g3>.panel{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s}
+.cards .panel:hover,.g3>.panel:hover{box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(150,140,255,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+/* form controls */
+button,select,input,textarea{background:rgba(8,9,26,.6);border-color:var(--border);border-radius:10px}
+button{transition:transform .15s,box-shadow .2s,border-color .2s}button:hover{transform:translateY(-1px);border-color:rgba(160,170,255,.45)}
+button.primary{background:linear-gradient(135deg,#7c5cff,#22c8f0);color:#fff;border:0;box-shadow:0 10px 26px -10px rgba(90,110,255,.9)}button.primary:hover{box-shadow:0 14px 34px -8px rgba(60,200,255,.7)}
+.tfs button.on,.pills button.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px -4px var(--accent)}
+.wl-row.sel{background:linear-gradient(90deg,rgba(124,92,255,.22),transparent);box-shadow:inset 2px 0 var(--accent)}.wl-row,th,td{border-color:rgba(150,160,255,.1)}
+.badge{border-radius:20px;padding:2px 9px}.chip{border-radius:20px}
+.bub{border-radius:16px;backdrop-filter:blur(8px)}.bub.user{background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(34,200,240,.14))}
+.big{font-family:var(--mono)}
+/* hero marquee (dashboard) */
+.hero{display:grid;grid-template-columns:auto 1fr minmax(220px,300px);gap:28px;align-items:center;margin-bottom:12px;padding:18px 26px;background:linear-gradient(120deg,rgba(60,50,150,.5),rgba(12,14,36,.45) 55%,rgba(20,90,120,.3))}
+.h-name{font:700 30px/1.05 var(--display);background:linear-gradient(95deg,#fff,#b7b0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .st{display:flex;gap:8px;align-items:center;margin-top:6px}
+.h-price{font:600 clamp(30px,4.2vw,54px)/1 var(--mono);text-shadow:0 0 34px currentColor;display:flex;align-items:baseline;gap:14px}.h-price small{font-size:16px}
+.h-price.muted{color:var(--text);text-shadow:0 0 30px rgba(130,140,255,.5)}
+.rbar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--down),#6b6f9a,var(--up));position:relative;margin:8px 0 4px;box-shadow:0 0 16px -4px rgba(120,130,255,.6)}
+.rbar i{position:absolute;top:-5px;width:4px;height:16px;border-radius:3px;background:#fff;box-shadow:0 0 12px 2px #fff;transform:translateX(-50%);transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.rl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+/* one orchestrated intro: panels rise out of the dark in 3D */
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*75ms)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) perspective(900px) rotateX(16deg) scale(.96)}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.side{margin:0;height:auto;border-radius:0;top:0}.top{margin:8px;position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.msg{background:rgba(8,9,26,.55);backdrop-filter:blur(6px);border-radius:12px}
+
+/* Light/Off animation modes: glass blur over a moving canvas is re-rendered every frame - the biggest CPU cost. Panels stay semi-transparent. */
+[data-fx=lite] *,[data-fx=off] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

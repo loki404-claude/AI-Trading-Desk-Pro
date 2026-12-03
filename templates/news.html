@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block showtf %}0{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tools.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="panel"><h3>Market news <select id="scope"><option value="all">All markets</option><option value="asset">Selected asset (top bar)</option></select></h3>
+<div id="news" class="news"></div>
+<p class="note">Headlines come from your configured news API; nothing is invented. Economic calendar needs a provider that supports it and is not enabled in this version.</p></div>
+{% endblock %}

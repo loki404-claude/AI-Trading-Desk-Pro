@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block showtf %}0{% endblock %}
+{% block scripts %}<script>const CONTRACTS={{ contracts|tojson }};</script><script src="{{ url_for('static', filename='js/tools.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="grid g2">
+<div class="panel"><h3>Trade inputs</h3><div class="form">
+  <label>Asset<select id="asset"></select></label><label>Direction<select id="direction"><option value="long">Long (buy)</option><option value="short">Short (sell)</option></select></label>
+  <label>Account balance<input id="balance" type="number" step="any" value="10000"></label><label>Risk % <span class="note">(limit <span id="max"></span>%)</span><input id="risk_pct" type="number" step="any" value="1"></label>
+  <label>Entry price<input id="entry" type="number" step="any"></label><label>Stop-loss price<input id="stop_loss" type="number" step="any"></label><label>Target price (optional)<input id="take_profit" type="number" step="any"></label>
+  <label>Lot step<input id="lot_step" type="number" step="any" value="0.01"></label></div>
+  <h3 style="margin:14px 0 8px">Contract specification (editable)</h3><div class="form">
+  <label>Contract size<input id="contract_size" type="number" step="any"></label><label>Tick size<input id="tick_size" type="number" step="any"></label><label>Tick value (per lot, account currency)<input id="tick_value" type="number" step="any"></label></div>
+  <p class="note" id="spec-note"></p><p class="note">Forex pip values, gold, crypto and index contracts differ by broker and by exchange rate. Check your broker's specification.</p>
+  <button class="primary" id="calc" style="margin-top:8px">Calculate</button></div>
+<div class="panel"><h3>Result (estimate)</h3><div id="res" class="note">Fill in the inputs and press Calculate.</div></div>
+</div>{% endblock %}

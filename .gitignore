@@ -1,0 +1,21 @@
+# Secrets - kabhi upload mat karna
+.env
+*.env
+!.env.example
+
+# Local data (journal, uploads, database)
+instance/*
+!instance/.gitkeep
+
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

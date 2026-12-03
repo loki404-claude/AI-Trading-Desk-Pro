@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/desk.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="panel"><div id="ana-meta"></div></div>
+  <div class="grid g3" id="sum"></div>
+  <div class="grid g2">
+    <div class="panel"><h3>Technical indicators</h3><div id="ana"></div></div>
+    <div class="panel"><h3>Support &amp; resistance</h3><div id="sr"></div></div>
+  </div>
+</div>{% endblock %}

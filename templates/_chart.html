@@ -1,0 +1,9 @@
+<div class="panel chartbox">
+  <h3><span><span id="chart-badge"></span></span>
+    <span class="toggles">
+      {% for k, label, on in [('ema20','EMA 20',1),('ema50','EMA 50',1),('ema200','EMA 200',0),('sma50','SMA 50',0),('bb','Bollinger',0),('sr','S/R zones',1),('kl','Key levels',0)] %}
+      <label><input type="checkbox" data-ov="{{ k }}" {{ 'checked' if on or (k=='ema200' and full) or (k=='bb' and full) or (k=='kl' and full) }}>{{ label }}</label>{% endfor %}
+    </span></h3>
+  <div class="ohlc" id="ohlc" style="margin-bottom:8px"></div>
+  <div class="chartwrap {{ 'tall' if full }}" id="chart"><div class="msg" id="chart-msg">Loading...</div></div>
+</div>

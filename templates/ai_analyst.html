@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block libs %}<script src="{{ url_for('static', filename='vendor/marked.min.js') }}"></script><script src="{{ url_for('static', filename='vendor/purify.min.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/ai.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="panel"><h3>AI Market Analyst</h3><div id="ai-warn"></div>
+  <div class="form" style="align-items:end;margin-bottom:8px">
+    <label>Model<select id="model"></select></label>
+    <label>Language<select id="lang"><option>English</option><option>Hinglish</option><option>Hindi</option></select></label>
+    <button class="primary" id="go">Generate analysis</button>
+  </div><div id="ctx"></div>
+  <p class="note">The AI only sees the real data of the selected asset (indicators, support/resistance, timestamp). It cannot see news and will not invent prices.</p>
+</div>
+<div class="panel" style="margin-top:12px"><div id="out" class="note">Pick an asset and timeframe in the top bar, then press <b>Generate analysis</b>.</div></div>
+{% endblock %}

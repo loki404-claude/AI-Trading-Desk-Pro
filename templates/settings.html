@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block showtf %}0{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tools.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="grid g2">
+<div class="panel"><h3>API configuration status</h3><div id="status"></div></div>
+<div class="panel"><h3>Preferences</h3><div class="form">
+ <label>Default asset<select id="default_symbol"></select></label><label>Default timeframe<select id="default_tf"></select></label>
+ <label>Theme<select id="theme"><option value="dark">Cinema (default)</option><option value="graphite">Graphite (calmer)</option></select></label>
+ <label>Data refresh (seconds, 10-600)<input id="refresh_seconds" type="number" min="10" max="600"></label>
+ <label>Watchlist default view<select id="favorites_only"><option value="0">All assets</option><option value="1">Favorites only</option></select></label>
+ <label>Max risk % per trade<input id="max_risk_pct" type="number" step="any"></label>
+ <label>Background animation (this browser)<select id="fx_mode"><option value="lite">Light (default, low CPU)</option><option value="full">Full (smoother, more CPU)</option><option value="off">Off (static, lowest CPU)</option></select></label></div>
+<button class="primary" id="save" style="margin-top:10px">Save</button> <span id="saved"></span>
+<p class="note">Market data provider and AI models are set in the <b>.env</b> file (restart required).</p></div>
+</div>{% endblock %}

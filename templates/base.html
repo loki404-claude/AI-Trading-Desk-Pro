@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="{{ settings.theme }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ pages|selectattr(0,'equalto',active)|map(attribute=2)|first }}{% endblock %} - AI TRADING DESK PRO</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cinema.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ active }}" data-tf="{% block showtf %}1{% endblock %}">
+<canvas id="fx" aria-hidden="true"></canvas>
+<aside class="side">
+  <div class="brand"><b>AI Trading<br>Desk</b><small>Pro</small></div>
+  <nav>{% for key, url, label in pages %}<a href="{{ url }}" class="{{ 'on' if key == active }}">{{ label }}</a>{% endfor %}</nav>
+  <div class="foot">Educational analysis tool.<br>Not financial advice.<br><span class="muted">Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a></span></div>
+</aside>
+<div class="main">
+  <header class="top">
+    <select id="sym" aria-label="Asset"></select>
+    <div><span class="px" id="t-price">-</span> <span class="chg" id="t-chg"></span></div>
+    <div class="tfs" id="tfs"></div>
+    <span id="t-badge"></span>
+    <span class="sp"></span>
+    <span class="muted" title="Connection to data provider"><span class="dot" id="conn"></span><span id="conn-t">connecting</span></span>
+    <span class="muted mono" id="utc"></span>
+  </header>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+<script>window.ATD={defaultSymbol:{{ settings.default_symbol|tojson }},defaultTf:{{ settings.default_tf|tojson }},refresh:{{ settings.refresh_seconds|int }},maxRisk:{{ settings.max_risk_pct|float }},favoritesOnly:{{ (settings.favorites_only=='1')|tojson }}};</script>
+{% block libs %}{% endblock %}
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='js/fx.js') }}"></script>
+</body></html>

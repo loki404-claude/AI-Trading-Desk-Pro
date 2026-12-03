@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block libs %}<script src="{{ url_for('static', filename='vendor/lightweight-charts.standalone.production.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chart.js') }}"></script><script src="{{ url_for('static', filename='js/desk.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="panel hero" id="hero"></div>
+<div class="grid g-dash">
+  <div class="stack">
+    {% include "_chart.html" %}
+    <div class="grid g3">
+      <div class="panel"><h3>Selected asset</h3><div id="info"></div></div>
+      <div class="panel"><h3>Technical snapshot</h3><div id="snap"></div></div>
+      <div class="panel"><h3>Market sessions</h3><div id="sessions"></div></div>
+    </div>
+  </div>
+  <div class="panel"><h3>Watchlist</h3>
+    {% include "_watchlist.html" %}
+  </div>
+</div>
+{% endblock %}
